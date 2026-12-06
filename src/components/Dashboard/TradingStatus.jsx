@@ -23,7 +23,7 @@ import {
 } from "@mui/icons-material";
 
 export default function TradingStatus() {
-  const [dashboard, setDashboard] = useState(null);
+  const [dashboard, setDashboard] = useState([]);
   const [started, setStarted] = useState(false);
   const [loading, setLoading] = useState(true);
 
@@ -41,8 +41,8 @@ export default function TradingStatus() {
         }
       );
 
-      console.log("Dashboard Response status:", [response.data]);
-      setDashboard([response.data]);
+      console.log("Dashboard Response status:", response.data);
+      setDashboard(response.data);
     } catch (error) {
       console.error("Dashboard API Error:", error);
     } finally {
@@ -146,12 +146,12 @@ export default function TradingStatus() {
             value={
               <Chip
                 label={
-                  dashboard[0]?.trading_running
+                  dashboard?.trading_running
                     ? "Running"
                     : "Stopped"
                 }
                 color={
-                  dashboard[0]?.trading_running
+                  dashboard?.trading_running
                     ? "success"
                     : "error"
                 }
@@ -168,9 +168,9 @@ export default function TradingStatus() {
             title="Broker"
             value={
               <Chip
-                label={dashboard[0]?.broker?.broker_name }
+                label={dashboard?.broker?.broker_name }
                 color={
-                  dashboard[0]?.broker?.broker_name
+                  dashboard?.broker?.broker_name
                     ? "success"
                     : "error"
                 }
@@ -189,12 +189,12 @@ export default function TradingStatus() {
             value={
               <Chip
                 label={
-                  dashboard[0]?.broker?.connected
+                  dashboard?.broker?.connected
                     ? "Connected"
                     : "Disconnected"
                 }
                 color={
-                  dashboard[0]?.broker?.connected
+                  dashboard?.broker?.connected
                     ? "success"
                     : "error"
                 }
@@ -211,9 +211,9 @@ export default function TradingStatus() {
             title="Running Strategy"
             value={
               <Chip
-                label={dashboard[0]?.strategy?.strategy_name}
+                label={dashboard?.strategy?.strategy_name}
                 color={
-                  dashboard[0]?.strategy?.strategy_name
+                  dashboard?.strategy?.strategy_name
                     ? "success"
                     : "error"
                 }
@@ -231,9 +231,9 @@ export default function TradingStatus() {
             title="Last Signal"
             value={
               <Chip
-                label={dashboard[0]?.strategy?.last_signal || "0"}
+                label={dashboard?.strategy?.last_signal || "0"}
                 color={
-                  dashboard[0]?.strategy?.total_signal === "BUY"
+                  dashboard?.strategy?.total_signal === "BUY"
                     ? "success"
                     : "error"
                 }
@@ -254,14 +254,14 @@ export default function TradingStatus() {
                   color="success"
                   fontWeight={600}
                 >
-                  {dashboard?.[0]?.recent_orders?.[0]?.side || "No Trade"}
+                  {dashboard?.recent_orders?.[0]?.side || "No Trade"}
                 </Typography>
 
                 <Typography
                   variant="body2"
                   color="success"
                 >
-                  {dashboard?.[0]?.recent_orders?.[0]?.symbol || "--"}
+                  {dashboard?.recent_orders?.[0]?.symbol || "--"}
                 </Typography>
               </Box>
             }
@@ -285,7 +285,7 @@ export default function TradingStatus() {
           variant="contained"
           startIcon={<PlayArrow />}
           onClick={handleStart}
-          disabled={dashboard[0]?.trading_running}
+          disabled={dashboard?.trading_running}
         >
           Start Trading
         </Button>
@@ -295,7 +295,7 @@ export default function TradingStatus() {
           color="error"
           startIcon={<Stop />}
           onClick={handleStop}
-          disabled={!dashboard[0]?.trading_running}
+          disabled={!dashboard?.trading_running}
         >
           Stop Trading
         </Button>

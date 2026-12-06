@@ -77,7 +77,7 @@ const SummaryCard = ({ title, value, icon, color }) => {
 };
 
 export default function OrderSummary() {
-  const [summary, setSummary] = useState(null);
+  const [summary, setSummary] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
